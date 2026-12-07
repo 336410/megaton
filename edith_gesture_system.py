@@ -346,34 +346,64 @@ while True:
                 "HISTORY:", list(history),
                 "RESULT:", stable_gesture,
                 "COUNT:", count if counts else 0
-        )
-            
-            # 손 위치 계산
-            center_x = sum(p.x for p in hand) / 21
-            center_y = sum(p.y for p in hand) / 21
+            )
+                            
+            # =====================================
+            # 손 위치 계산 및 스무딩
+            # =====================================
 
-            # 이전 좌표 가져오기
+            # 손 관절 21개의 중심 좌표 계산
+            center_x = sum(p.x for p in hand) / len(hand)
+            center_y = sum(p.y for p in hand) / len(hand)
+
+            # 이전 손 위치 가져오기
             previous = smoothed_positions[hand_label]
 
+            # 첫 인식이면 현재 위치 사용
             if previous is None:
-                smooth_x = center_x
-                smooth_y = center_y
+            smooth_x = center_x
+            smooth_y = center_y
+
             else:
-                smooth_x = (
-                    SMOOTHING * center_x
-                    + (1 - SMOOTHING) * previous[0]
+            # 스무딩 적용
+            smooth_x = (
+                SMOOTHING * center_x
+                + (1 - SMOOTHING) * previous[0]
             )
 
-                smooth_y = (
-                    SMOOTHING * center_y
-                    + (1 - SMOOTHING) * previous[1]
-                )
-
-                screen_x = int(smooth_x * width)
-                screen_y = int(smooth_y * height)
+            smooth_y = (
+                SMOOTHING * center_y
+                + (1 - SMOOTHING) * previous[1]
+            )
 
             # 보정된 좌표 저장
             smoothed_positions[hand_label] = (smooth_x, smooth_y)
+
+            # 화면 좌표 변환
+            screen_x = int(smooth_x * width)
+            screen_y = int(smooth_y * height)
+
+            # 손 위치 표시
+            cv2.circle(
+            frame,
+            (screen_x, screen_y),
+            8,
+            (255, 0, 0),
+            -1
+            )
+
+            # Unity 데이터 전송
+            send_to_unity({
+                 "hand": hand_label,
+                "gesture": stable_gesture,
+                "x": float(smooth_x),
+                "y": float(smooth_y)
+            })
+
+
+                            
+
+           
 
             # Unity로 손동작 데이터 전송
             send_to_unity({
@@ -381,8 +411,9 @@ while True:
                 "gesture": stable_gesture,
                 "x": float(smooth_x),
                 "y": float(smooth_y)
-        })
+            })
 
+            # 손 위치 표시
             cv2.circle(
                 frame,
                 (screen_x, screen_y),
@@ -391,6 +422,7 @@ while True:
                 -1
             )
 
+            
         # 화면에 손별 정보 표시
             text_y = 40 + hand_index * 80
 
