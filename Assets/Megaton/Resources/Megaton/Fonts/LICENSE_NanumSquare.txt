@@ -1,0 +1,4 @@
+NanumSquare (나눔스퀘어) — Copyright (c) NAVER Corporation.
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+Source: https://hangeul.naver.com/font
+The font may be bundled with the game; it may not be sold by itself.

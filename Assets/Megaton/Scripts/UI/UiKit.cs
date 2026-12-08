@@ -5,19 +5,48 @@ using UnityEngine.UI;
 namespace Megaton
 {
     /// <summary>
-    /// 월드 공간 UI 도구. 글꼴은 Windows 기본 '맑은 고딕'을 OS에서 불러와
-    /// 한글을 표시한다 (글꼴 파일을 게임에 포함하지 않음).
+    /// 월드 공간 UI 도구. 글꼴은 게임에 포함된 나눔스퀘어(Resources/Megaton/Fonts)를 쓰고,
+    /// 파일이 없으면 Windows 기본 '맑은 고딕'으로 대신한다.
     /// </summary>
     public static class UiKit
     {
         /// <summary>전체 글자 크기 배율.</summary>
         public const float TextScale = 1.3f;
 
-        static Font font;
+        static Font font, boldFont;
+        static bool boldLooked;
+
+        /// <summary>Resources/Megaton/Fonts 의 나눔스퀘어. bold=true 면 굵은(B/ExtraBold) 파일, 아니면 보통(R) 파일.</summary>
+        static Font LoadBundled(bool bold)
+        {
+            var all = Resources.LoadAll<Font>("Megaton/Fonts");
+            if (all == null || all.Length == 0) return null;
+            // 파일 이름 끝 예: 나눔스퀘어 NanumSquareR / B / EB / L, 나눔스퀘어 네오 NanumSquareNeo-bRg / cBd / dEb / aLt
+            var prefer = bold ? new[] { "squareb", "cbd", "squareeb", "deb", "bold" }
+                              : new[] { "squarer", "brg", "regular" };
+            foreach (var key in prefer)
+                foreach (var f in all)
+                    if (f.name.ToLowerInvariant().Replace("_", "").Replace("-", "").Contains(key)) return f;
+            return bold ? null : all[0];
+        }
+
+        /// <summary>굵은 글꼴 파일 (없으면 null → 보통 글꼴을 굵게 그림).</summary>
+        public static Font BoldFont
+        {
+            get
+            {
+                if (!boldLooked) { boldLooked = true; boldFont = LoadBundled(true); }
+                return boldFont;
+            }
+        }
+
         public static Font Font
         {
             get
             {
+                if (font) return font;
+                // 나눔스퀘어 (네이버, SIL OFL): Resources/Megaton/Fonts 에 넣은 파일을 게임에 함께 포함
+                font = LoadBundled(false);
                 if (font) return font;
                 try { font = Font.CreateDynamicFontFromOSFont(new[] { "Malgun Gothic", "맑은 고딕", "Segoe UI", "Arial" }, 64); }
                 catch { font = null; }
@@ -49,11 +78,13 @@ namespace Megaton
             trt.anchorMin = Vector2.zero; trt.anchorMax = Vector2.one;
             trt.offsetMin = trt.offsetMax = Vector2.zero;
             var t = tgo.AddComponent<Text>();
-            t.font = Font;
+            // 굵은 글씨는 굵은 글꼴 파일이 있으면 그것을 그대로 사용 (가짜 굵게보다 선명)
+            bool realBold = style == FontStyle.Bold && BoldFont;
+            t.font = realBold ? BoldFont : Font;
             t.fontSize = fs;
             t.color = color;
             t.alignment = anchor;
-            t.fontStyle = style;
+            t.fontStyle = realBold ? FontStyle.Normal : style;
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
             t.supportRichText = true;

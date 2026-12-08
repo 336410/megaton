@@ -79,6 +79,23 @@ namespace Megaton
             Head.localRotation = Quaternion.Euler(pitch, yaw, 0);
         }
 
+        /// <summary>
+        /// 바라보는 방향을 월드 기준 각도(worldYaw, 도)로 맞춘다 (로비 시작 시 모닥불 쪽을 보게).
+        /// PC: 마우스 시점 값을 바꾼다. VR: 머리 위치를 축으로 리그 전체를 돌린다 (고개는 그대로).
+        /// </summary>
+        public void FaceYaw(float worldYaw)
+        {
+            if (!XRActive)
+            {
+                yaw = worldYaw - transform.eulerAngles.y;
+                pitch = 0f;
+                Head.localRotation = Quaternion.Euler(pitch, yaw, 0);
+                return;
+            }
+            var pivot = Head.position; pivot.y = transform.position.y;
+            transform.RotateAround(pivot, Vector3.up, Mathf.DeltaAngle(Head.eulerAngles.y, worldYaw));
+        }
+
         /// <summary>테스트/오토파일럿용 시점 설정.</summary>
         public void LookAt(Vector3 worldPoint, float dt, float speed = 10f)
         {

@@ -93,6 +93,7 @@ namespace Megaton
             hud.SetVisible(false);
             menus.Hide();
             if (arena.Theme != ArenaTheme.Lobby) arena.Rebuild(ArenaTheme.Lobby);
+            rig.FaceYaw(Lobby.BonfireYaw);   // 로비에 들어오면 모닥불·마을 광장 쪽을 바라보며 시작
             lobby.Show();
             rig.SetCursor(!rig.XRActive);   // PC 화면: 커서 숨기고 마우스로 바로 둘러보기
             Sfx.SetMusicIntensity(0f);

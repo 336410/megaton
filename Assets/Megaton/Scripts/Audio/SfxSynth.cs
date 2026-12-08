@@ -12,6 +12,7 @@ namespace Megaton
         static Sfx inst;
         const int SR = 44100;
         readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
+        readonly Dictionary<string, AudioClip[]> variants = new Dictionary<string, AudioClip[]>();
         readonly List<AudioSource> pool = new List<AudioSource>();
         int next;
         AudioSource music, shieldLoop;
@@ -64,6 +65,14 @@ namespace Megaton
             clips["victory"] = Make(2.2f, (t, d) => Arp(t, new[] { 523.25f, 659.25f, 783.99f, 1046.5f, 783.99f, 1046.5f, 1318.5f }, 0.16f) * Env(d, 0.01f, 1.4f) * 0.45f);
             clips["defeat"] = Make(2f, (t, d) => Arp(t, new[] { 392f, 349.23f, 311.13f, 261.63f }, 0.35f) * Env(d, 0.01f, 1.2f) * 0.45f);
 
+            // 실제 녹음 효과음 (Kenney CC0): Resources/Megaton/Sfx/<이름>/ 폴더에 파일이 있으면 합성음 대신 사용.
+            // 한 폴더에 여러 개가 있으면 재생할 때마다 무작위로 골라 같은 소리 반복을 줄인다.
+            foreach (var key in new List<string>(clips.Keys))
+            {
+                var real = Resources.LoadAll<AudioClip>("Megaton/Sfx/" + key);
+                if (real != null && real.Length > 0) variants[key] = real;
+            }
+
             music = gameObject.AddComponent<AudioSource>();
             music.clip = MakeMusic();
             music.loop = true;
@@ -82,9 +91,21 @@ namespace Megaton
         }
 
         // ---------- 공개 API ----------
+        /// <summary>실제 음원이 있으면 그중 하나를 무작위로, 없으면 합성음.</summary>
+        static bool TryClip(string name, out AudioClip c)
+        {
+            c = null;
+            if (!inst) return false;
+            if (inst.variants.TryGetValue(name, out var arr)) { c = arr[UnityEngine.Random.Range(0, arr.Length)]; return c; }
+            return inst.clips.TryGetValue(name, out c);
+        }
+
+        /// <summary>이 효과음이 실제 녹음 파일을 쓰는지 (테스트용).</summary>
+        public static bool UsesRecorded(string name) => inst && inst.variants.ContainsKey(name);
+
         public static void Play(string name, Vector3 pos, float vol = 1f, float pitchVar = 0.08f)
         {
-            if (!inst || !inst.clips.TryGetValue(name, out var c)) return;
+            if (!TryClip(name, out var c)) return;
             var s = inst.pool[inst.next = (inst.next + 1) % inst.pool.Count];
             s.transform.position = pos;
             s.spatialBlend = 0.85f;
@@ -94,7 +115,7 @@ namespace Megaton
 
         public static void Play2D(string name, float vol = 1f)
         {
-            if (!inst || !inst.clips.TryGetValue(name, out var c)) return;
+            if (!TryClip(name, out var c)) return;
             var s = inst.pool[inst.next = (inst.next + 1) % inst.pool.Count];
             s.spatialBlend = 0f;
             s.pitch = 1f;

@@ -161,7 +161,7 @@ namespace Megaton
                 "Megaton Blast (when the gauge is full, press palms together then spread wide). " +
                 "In the lobby there are five portals: Tutorial, Starlit Altar, Twilight Forest, Volcanic Wastes, Frozen Tundra. " +
                 "Put a hand inside a portal for a moment to enter. Each map has 10 waves; wave 5 has a guardian boss and wave 10 the Colossus. " +
-                "Level-ups let the player pick one of three upgrades. The kiosk on the right has records, settings and quit. " +
+                "Level-ups let the player pick one of three upgrades. The portals are on the opposite side from the bonfire and the title sign; turn around to find them." +
                 "You live in this village and have watched many heroes go through the portals.";
         }
     }

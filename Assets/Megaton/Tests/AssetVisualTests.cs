@@ -60,11 +60,18 @@ namespace Megaton.Tests
             yield return null;
             gm.ShowTitle();   // 시작 로비 (평지 + 포털 + 안내판)
             yield return new WaitForSeconds(0.5f);
+            // 시작하면 모닥불·표지판(180°) 쪽을 보고, 포털은 반대편(0°)
+            Assert.AreEqual(Lobby.BonfireYaw, gm.rig.cam.transform.eulerAngles.y, 1f, "로비 시작 시 모닥불 쪽을 봐야 함");
             gm.rig.cam.transform.localRotation = Quaternion.Euler(10f, 0, 0);
             Capture(gm, dir, "ui_lobby");
-            gm.rig.cam.transform.localRotation = Quaternion.Euler(10f, 60f, 0);
-            Capture(gm, dir, "ui_lobby_kiosk");
-            gm.rig.cam.transform.localRotation = Quaternion.Euler(6f, -85f, 0);
+            float fov = gm.rig.cam.fieldOfView;
+            gm.rig.cam.fieldOfView = 30f;   // 포털 가까이 (맵별 테두리·안쪽 풍경 확인)
+            gm.rig.cam.transform.localRotation = Quaternion.Euler(7f, -36f, 0);
+            Capture(gm, dir, "ui_lobby_portals_left");
+            gm.rig.cam.transform.localRotation = Quaternion.Euler(7f, 36f, 0);
+            Capture(gm, dir, "ui_lobby_portals_right");
+            gm.rig.cam.fieldOfView = fov;
+            gm.rig.cam.transform.localRotation = Quaternion.Euler(6f, Lobby.BonfireYaw + Lobby.NpcAngle, 0);
             Capture(gm, dir, "ui_lobby_npc");
             // NPC를 바라보면 말풍선 + 질문 버튼이 열리고, 질문하면 (키 없음 → 고정) 대답
             var chat = Object.FindAnyObjectByType<NpcChat>();

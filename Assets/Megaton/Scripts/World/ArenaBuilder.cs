@@ -39,7 +39,7 @@ namespace Megaton
                     ambSky = new Color(0.55f, 0.6f, 0.7f), ambEq = new Color(0.3f, 0.35f, 0.25f), ambGround = new Color(0.1f, 0.12f, 0.07f),
                     sunColor = new Color(1f, 0.82f, 0.6f), sunIntensity = 1.15f, sunEuler = new Vector3(28f, 60f, 0f),
                     floor = new Color(0.2f, 0.28f, 0.13f), platform = new Color(0.35f, 0.32f, 0.27f),
-                    runeA = new Color(0.5f, 1f, 0.45f), runeB = new Color(1f, 0.85f, 0.35f), particles = 1, bloom = 0.8f,
+                    runeA = new Color(0.5f, 1f, 0.45f), runeB = new Color(1f, 0.85f, 0.35f), particles = 1, bloom = 0.6f,
                 };
                 case ArenaTheme.Volcano: return new Def
                 {
@@ -47,7 +47,7 @@ namespace Megaton
                     ambSky = new Color(0.7f, 0.42f, 0.35f), ambEq = new Color(0.55f, 0.3f, 0.2f), ambGround = new Color(0.6f, 0.25f, 0.08f),
                     sunColor = new Color(1f, 0.7f, 0.5f), sunIntensity = 1.3f, sunEuler = new Vector3(40f, 160f, 0f),
                     floor = new Color(0.2f, 0.15f, 0.13f), platform = new Color(0.28f, 0.2f, 0.16f),
-                    runeA = new Color(1f, 0.4f, 0.08f), runeB = new Color(1f, 0.2f, 0.05f), particles = 3, lava = true, bloom = 1.3f,
+                    runeA = new Color(1f, 0.4f, 0.08f), runeB = new Color(1f, 0.2f, 0.05f), particles = 3, lava = true, bloom = 0.9f,
                 };
                 case ArenaTheme.Snow: return new Def
                 {
@@ -59,22 +59,23 @@ namespace Megaton
                 };
                 case ArenaTheme.Lobby: return new Def
                 {
-                    // 해 질 녘 마을 광장: 밝은 라벤더빛 하늘과 따뜻한 햇살 (마을 건물과 NPC가 잘 보이게)
-                    bg = new Color(0.62f, 0.6f, 0.78f), fog = new Color(0.68f, 0.62f, 0.74f), fogDensity = 0.011f,
-                    ambSky = new Color(0.85f, 0.82f, 0.95f), ambEq = new Color(0.7f, 0.62f, 0.62f), ambGround = new Color(0.38f, 0.34f, 0.34f),
-                    sunColor = new Color(1f, 0.86f, 0.7f), sunIntensity = 1.5f, sunEuler = new Vector3(32f, -40f, 0f),
-                    floor = new Color(0.42f, 0.4f, 0.38f), platform = new Color(0.5f, 0.46f, 0.55f),
+                    // 맑은 낮 마을 광장: 파란 하늘·흰 구름, 높이 뜬 햇살, 풀빛 땅
+                    bg = new Color(0.5f, 0.72f, 0.95f), fog = new Color(0.72f, 0.84f, 0.95f), fogDensity = 0.008f,
+                    ambSky = new Color(0.72f, 0.84f, 1f), ambEq = new Color(0.62f, 0.66f, 0.62f), ambGround = new Color(0.34f, 0.33f, 0.28f),
+                    sunColor = new Color(1f, 0.96f, 0.86f), sunIntensity = 1.6f, sunEuler = new Vector3(52f, -40f, 0f),
+                    floor = new Color(0.36f, 0.5f, 0.27f), platform = new Color(0.6f, 0.56f, 0.5f),
                     runeA = new Color(0.45f, 0.37f, 0.9f), runeB = new Color(0.91f, 0.24f, 0.48f),
                     stars = false, moon = false, particles = 0, bloom = 0.6f,
                 };
                 default: return new Def
                 {
-                    bg = new Color(0.03f, 0.02f, 0.07f), fog = new Color(0.07f, 0.05f, 0.14f), fogDensity = 0.012f,
-                    ambSky = new Color(0.25f, 0.22f, 0.45f), ambEq = new Color(0.15f, 0.1f, 0.25f), ambGround = new Color(0.05f, 0.04f, 0.08f),
-                    sunColor = new Color(0.65f, 0.7f, 1f), sunIntensity = 0.9f,
-                    floor = new Color(0.1f, 0.09f, 0.14f), platform = new Color(0.16f, 0.14f, 0.22f),
-                    runeA = new Color(0.45f, 0.35f, 1f), runeB = new Color(1f, 0.45f, 0.75f),
-                    stars = true, moon = true, pillars = true, particles = 0,
+                    // 달빛 아래 돌 유적: 푸른 달빛 + 화톳불의 따뜻한 빛 (네온 대신 자연광 대비)
+                    bg = new Color(0.07f, 0.09f, 0.16f), fog = new Color(0.11f, 0.14f, 0.22f), fogDensity = 0.016f,
+                    ambSky = new Color(0.45f, 0.52f, 0.72f), ambEq = new Color(0.3f, 0.32f, 0.4f), ambGround = new Color(0.12f, 0.12f, 0.13f),
+                    sunColor = new Color(0.75f, 0.84f, 1f), sunIntensity = 1.15f, sunEuler = new Vector3(38f, 150f, 0f),
+                    floor = new Color(0.17f, 0.2f, 0.16f), platform = new Color(0.36f, 0.35f, 0.33f),
+                    runeA = new Color(0.6f, 0.75f, 1f), runeB = new Color(1f, 0.72f, 0.4f),
+                    stars = true, moon = true, pillars = true, particles = 0, bloom = 0.7f,
                 };
             }
         }
@@ -136,14 +137,13 @@ namespace Megaton
                 // 용암 바다 위에 떠 있는 현무암 제단
                 Part(PrimitiveType.Cylinder, new Vector3(0, -1.6f, 0), new Vector3(300f, 0.1f, 300f), Mats.Glow(new Color(1f, 0.32f, 0.05f), 2.2f));
                 Part(PrimitiveType.Cylinder, new Vector3(0, -0.5f, 0), new Vector3(54f, 0.5f, 54f), Mats.Lit(d.floor, 0.25f)).gameObject.name = "Floor";
-                for (int i = 0; i < 24; i++)
+                // 바닥 틈 사이로 보이는 용암 균열: 가늘고 지그재그로 꺾이며 가지가 갈라지는 붉은 주황 선
+                var crackMat = Mats.Glow(new Color(1f, 0.28f, 0.04f), 1.3f);
+                for (int i = 0; i < 22; i++)
                 {
-                    // 바닥 틈 사이로 보이는 용암 균열
-                    var rot = Quaternion.Euler(0, R() * 360f, 0);
-                    float r0 = 8f + R() * 14f;
-                    var crack = Part(PrimitiveType.Cube, rot * new Vector3(0, 0.004f, r0), new Vector3(0.12f + R() * 0.15f, 0.01f, 2f + R() * 5f), Mats.Glow(d.runeA, 2.5f));
-                    crack.transform.rotation = rot * Quaternion.Euler(0, (R() - 0.5f) * 70f, 0);
-                    crack.shadowCastingMode = ShadowCastingMode.Off;
+                    var start = Quaternion.Euler(0, R() * 360f, 0) * new Vector3(0, 0, 7f + R() * 15f);
+                    float heading = R() * 360f;
+                    Crack(start, heading, 5 + (int)(R() * 4f), 0.07f, crackMat, R, 2);
                 }
             }
             else
@@ -153,24 +153,18 @@ namespace Megaton
             Part(PrimitiveType.Cylinder, new Vector3(0, -0.02f, 0), new Vector3(3.2f, 0.03f, 3.2f), Mats.Lit(d.platform, 0.6f, 0.3f));
 
             // 바닥 고리 (거리감 단서. 테마 색). 로비는 내 자리 고리 하나만 둔 평지
-            RingOf(1.5f, 0.04f, d.runeA, 2.5f);
+            // 얇고 은은하게: 거리감만 주고 눈에 거슬리지 않도록 폭·밝기를 낮춤
+            // 내 자리 고리만 은은히 빛나고, 나머지는 바닥에 새긴 돌 선처럼 (빛나지 않음)
+            RingOf(1.5f, 0.03f, d.runeA, 0.8f);
             if (theme != ArenaTheme.Lobby)
             {
-                RingOf(6f, 0.05f, d.runeA * 0.8f, 1.6f);
-                RingOf(12f, 0.06f, d.runeB * 0.7f, 1.4f);
-                RingOf(24.5f, 0.12f, d.runeB, 2f);
-            }
-            if (theme == ArenaTheme.Night)
-            {
-                for (int i = 0; i < 12; i++)
-                {
-                    var dir = Quaternion.Euler(0, i * 30f, 0);
-                    var p = Part(PrimitiveType.Cube, dir * new Vector3(0, 0.005f, 15f), new Vector3(0.05f, 0.01f, 18f), Mats.Glow(d.runeA * 0.6f, 1.2f));
-                    p.transform.rotation = dir;
-                }
+                var carved = Color.Lerp(d.floor, d.platform, 0.75f);
+                RingOf(6f, 0.05f, carved, 0f);
+                RingOf(12f, 0.06f, carved, 0f);
+                RingOf(24.5f, 0.09f, carved, 0f);
             }
             if (d.pillars) BuildPillars(d, R);
-            if (theme == ArenaTheme.Lobby) BuildVillage(R);
+            if (theme == ArenaTheme.Lobby) { BuildVillage(R); BuildClouds(R); }
             BuildNatureProps(theme, R);
             BuildBackdrop(theme, d, R);
             if (d.stars) BuildStars();
@@ -180,34 +174,99 @@ namespace Megaton
         }
 
         // ---------------- 밤하늘 제단 고유 ----------------
+        /// <summary>
+        /// 달빛 아래 돌 유적: 둥글게 선 선돌(일부는 상인방을 얹거나 쓰러짐), 화톳불 4개,
+        /// 둘레의 고목·소나무·이끼 바위 (Quaternius Nature Pack). 네온 장식 없이 달빛과 불빛만으로 분위기를 낸다.
+        /// </summary>
         void BuildPillars(Def d, System.Func<float> R)
         {
-            for (int i = 0; i < 12; i++)
+            var stoneMats = new[]
             {
-                float ang = i * 30f + 15f;
+                Mats.Lit(new Color(0.42f, 0.42f, 0.44f), 0.08f),
+                Mats.Lit(new Color(0.36f, 0.37f, 0.36f), 0.08f),
+                Mats.Lit(new Color(0.47f, 0.45f, 0.42f), 0.08f),
+            };
+            const int stones = 16;
+            float[] heights = new float[stones];
+            for (int i = 0; i < stones; i++)
+            {
+                float ang = i * 360f / stones + (R() - 0.5f) * 6f;
                 var rot = Quaternion.Euler(0, ang, 0);
-                float h = 6f + R() * 8f;
-                var pos = rot * new Vector3(0, 0, 28f);
-                var pillar = Part(PrimitiveType.Cube, pos + Vector3.up * (h * 0.5f - 0.5f), new Vector3(1.8f, h, 1.8f), Mats.Lit(new Color(0.14f, 0.12f, 0.2f), 0.2f));
-                pillar.transform.rotation = rot * Quaternion.Euler(0, 45f, (R() - 0.5f) * 6f);
-                var strip = Part(PrimitiveType.Cube, pos + Vector3.up * (h * 0.5f) - rot * Vector3.forward * 0.95f, new Vector3(0.15f, h * 0.8f, 0.05f), Mats.Glow(i % 2 == 0 ? d.runeA : d.runeB, 2f));
-                strip.transform.rotation = rot;
-                var cap = Part(PrimitiveType.Sphere, pos + Vector3.up * (h + 0.8f), Vector3.one * 0.7f, Mats.Glow(i % 2 == 0 ? d.runeA : d.runeB, 3f));
-                cap.gameObject.AddComponent<Bob>().amp = 0.25f;
+                var pos = rot * new Vector3(0, 0, 27f + (R() - 0.5f) * 1.2f);
+                var mat = stoneMats[(int)(R() * stoneMats.Length) % stoneMats.Length];
+                bool fallen = i == 5 || i == 12;
+                if (fallen)
+                {
+                    // 쓰러져 반쯤 묻힌 선돌
+                    var f = Part(PrimitiveType.Cube, pos + Vector3.up * 0.3f, new Vector3(1.3f, 0.8f, 4.5f), mat);
+                    f.transform.rotation = rot * Quaternion.Euler(0, 70f + R() * 40f, (R() - 0.5f) * 10f);
+                    heights[i] = -1f;
+                    continue;
+                }
+                float h = 3.8f + R() * 2.6f;
+                heights[i] = h;
+                var s = Part(PrimitiveType.Cube, pos + Vector3.up * (h * 0.5f - 0.3f), new Vector3(1.4f + R() * 0.4f, h, 0.85f), mat);
+                s.transform.rotation = rot * Quaternion.Euler((R() - 0.5f) * 7f, 0, (R() - 0.5f) * 7f);
             }
-            for (int i = 0; i < 26; i++)
+            // 이웃한 두 선돌 위에 상인방 (스톤헨지처럼)
+            for (int i = 0; i < stones; i += 4)
+            {
+                int j = (i + 1) % stones;
+                if (heights[i] < 0 || heights[j] < 0) continue;
+                float top = Mathf.Min(heights[i], heights[j]) - 0.3f;
+                float a0 = i * 360f / stones, a1 = j * 360f / stones;
+                var p0 = Quaternion.Euler(0, a0, 0) * new Vector3(0, 0, 27f);
+                var p1 = Quaternion.Euler(0, a1, 0) * new Vector3(0, 0, 27f);
+                var lintel = Part(PrimitiveType.Cube, (p0 + p1) * 0.5f + Vector3.up * (top + 0.35f), new Vector3(0.9f, 0.7f, Vector3.Distance(p0, p1) + 1.6f), stoneMats[0]);
+                lintel.transform.rotation = Quaternion.LookRotation(p1 - p0) * Quaternion.Euler(0, 0, (R() - 0.5f) * 4f);
+            }
+
+            var a = MegatonAssets.I;
+            // 화톳불 4개 (따뜻한 빛 웅덩이 → 차가운 달빛과 대비)
+            for (int i = 0; i < 4; i++)
+            {
+                var pos = Quaternion.Euler(0, 45f + i * 90f, 0) * new Vector3(0, 0, 20f);
+                if (a && a.bonfire) Place(a.bonfire, pos, 1.3f, R() * 360f, null, true, true);
+                else Part(PrimitiveType.Cylinder, pos + Vector3.up * 0.25f, new Vector3(1.2f, 0.25f, 1.2f), stoneMats[1]);
+                var fire = new GameObject("RuinFire");
+                fire.transform.SetParent(world, false);
+                fire.transform.position = pos + Vector3.up * 0.9f;
+                var l = fire.AddComponent<Light>();
+                l.type = LightType.Point; l.color = new Color(1f, 0.6f, 0.28f); l.range = 10f; l.intensity = 2.4f; l.shadows = LightShadows.None;
+                fire.AddComponent<FireFlicker>();
+            }
+
+            if (!a) return;
+            var moonTint = new Color(0.78f, 0.84f, 0.95f);   // 달빛에 살짝 푸르게
+            // 둘레 숲: 고목과 소나무 (적이 나오는 반경을 가리지 않게 31m 밖)
+            var pines = a.forestTrees == null ? new GameObject[0] : System.Array.FindAll(a.forestTrees, g => g && g.name.StartsWith("PineTree"));
+            for (int i = 0; i < 70; i++)
+            {
+                bool dead = R() < 0.4f || pines.Length == 0;
+                var arr = dead ? a.volcanoTrees : pines;
+                if (arr == null || arr.Length == 0) continue;
+                float ang = R() * 360f;
+                var pos = Quaternion.Euler(0, ang, 0) * new Vector3(0, 0, 31f + Mathf.Pow(R(), 0.7f) * 26f);
+                Place(arr[(int)(R() * arr.Length) % arr.Length], pos, dead ? 5f + R() * 3f : 6f + R() * 5f, R() * 360f, moonTint);
+            }
+            // 선돌 밑동과 경기장 둘레의 바위
+            var rocks = new System.Collections.Generic.List<GameObject>();
+            if (a.volcanoRocks != null) rocks.AddRange(a.volcanoRocks);
+            if (a.forestSmall != null) rocks.AddRange(System.Array.FindAll(a.forestSmall, g => g && g.name.StartsWith("Rock_Moss")));
+            for (int i = 0; i < 40 && rocks.Count > 0; i++)
             {
                 float ang = R() * 360f;
-                float r = 34f + R() * 25f;
-                var pos = Quaternion.Euler(0, ang, 0) * new Vector3(0, 0, r) + Vector3.up * (2f + R() * 18f);
-                var rock = Part(PrimitiveType.Cube, pos, Vector3.one * (1f + R() * 3.5f), Mats.Lit(new Color(0.13f, 0.11f, 0.18f), 0.1f));
-                rock.transform.rotation = Quaternion.Euler(R() * 360f, R() * 360f, R() * 360f);
-                rock.gameObject.AddComponent<Bob>().amp = 0.4f + R();
-                if (R() < 0.4f)
+                float r = i < 16 ? 27f + (R() - 0.5f) * 3f : 18f + R() * 11f;
+                Place(rocks[(int)(R() * rocks.Count) % rocks.Count], Quaternion.Euler(0, ang, 0) * new Vector3(0, 0, r), 0.7f + R() * 1.5f, R() * 360f, moonTint, true, true);
+            }
+            // 경기장 안 풀포기 (시야를 가리지 않는 높이)
+            if (a.forestSmall != null)
+            {
+                var grass = System.Array.FindAll(a.forestSmall, g => g && g.name.StartsWith("Grass"));
+                for (int i = 0; i < 50 && grass.Length > 0; i++)
                 {
-                    var crystal = Part(PrimitiveType.Cube, pos + Vector3.up * 1.6f, new Vector3(0.3f, 1.2f, 0.3f), Mats.Glow(R() < 0.5f ? d.runeA : d.runeB, 2.5f));
-                    crystal.transform.rotation = Quaternion.Euler(0, R() * 90f, 15f);
-                    crystal.gameObject.AddComponent<Bob>().amp = 0.4f;
+                    float ang = R() * 360f;
+                    Place(grass[(int)(R() * grass.Length) % grass.Length], Quaternion.Euler(0, ang, 0) * new Vector3(0, 0, 2.5f + R() * 13f), 0.3f + R() * 0.25f, R() * 360f, new Color(0.66f, 0.72f, 0.8f), false, true);
                 }
             }
         }
@@ -302,7 +361,9 @@ namespace Megaton
             if (!prefab) return;
             var go = Instantiate(prefab, world);
             go.transform.position = pos;
-            go.transform.rotation = Quaternion.Euler(0, yaw, 0);
+            // 모델 파일 자체의 회전(블렌더 Z-위 → 유니티 Y-위 보정 -90°X 등)은 유지하고 방향(yaw)만 더한다.
+            // (예전에는 이 보정을 덮어써서 마을 건물이 옆으로 누워 판자처럼 보였음)
+            go.transform.rotation = Quaternion.Euler(0, yaw, 0) * prefab.transform.localRotation;
             var rs = go.GetComponentsInChildren<Renderer>();
             if (rs.Length == 0) { Destroy(go); return; }
             var b = ModelUtil.TrueBounds(go);
@@ -377,11 +438,11 @@ namespace Megaton
             }
             if (a.bonfire)
             {
-                Prop(a.bonfire, 180f, 6f, 1.4f);
+                Prop(a.bonfire, Lobby.BonfireYaw, Lobby.BonfireDist, 1.4f);
                 // 모닥불 불빛과 불티
                 var fire = new GameObject("BonfireLight");
                 fire.transform.SetParent(world, false);
-                fire.transform.position = Quaternion.Euler(0, 180f, 0) * new Vector3(0, 0, 6f) + Vector3.up * 0.8f;
+                fire.transform.position = Quaternion.Euler(0, Lobby.BonfireYaw, 0) * new Vector3(0, 0, Lobby.BonfireDist) + Vector3.up * 0.8f;
                 var l = fire.AddComponent<Light>();
                 l.type = LightType.Point; l.color = new Color(1f, 0.6f, 0.25f); l.range = 9f; l.intensity = 2.2f; l.shadows = LightShadows.None;
                 fire.AddComponent<FireFlicker>();
@@ -411,6 +472,34 @@ namespace Megaton
         // ---------------- 원경 ----------------
         void BuildBackdrop(ArenaTheme theme, Def d, System.Func<float> R)
         {
+            // 먼 산: 로우폴리 바위 모델을 크게 키워 둘러 세움 (안개에 묻혀 산맥처럼 보이게)
+            var a = MegatonAssets.I;
+            GameObject[] peaks = null;
+            if (a)
+            {
+                if (theme == ArenaTheme.Snow && a.snowSmall != null) peaks = System.Array.FindAll(a.snowSmall, g => g && g.name.StartsWith("Rock_Snow"));
+                else if (theme == ArenaTheme.Forest && a.forestSmall != null) peaks = System.Array.FindAll(a.forestSmall, g => g && g.name.StartsWith("Rock_Moss"));
+                if ((peaks == null || peaks.Length == 0) && a.volcanoRocks != null) peaks = a.volcanoRocks;
+            }
+            if (peaks != null && peaks.Length > 0)
+            {
+                Color tint = theme switch
+                {
+                    ArenaTheme.Forest => new Color(0.55f, 0.65f, 0.6f),
+                    ArenaTheme.Snow => new Color(0.95f, 0.97f, 1f),
+                    ArenaTheme.Volcano => new Color(0.32f, 0.22f, 0.2f),
+                    ArenaTheme.Lobby => new Color(0.6f, 0.72f, 0.62f),   // 푸르스름한 먼 언덕
+                    _ => new Color(0.4f, 0.45f, 0.6f),
+                };
+                for (int i = 0; i < 26; i++)
+                {
+                    float ang = i * (360f / 26f) + R() * 8f;
+                    var pos = Quaternion.Euler(0, ang, 0) * new Vector3(0, 0, 150f + R() * 40f) + Vector3.down * 6f;
+                    Place(peaks[(int)(R() * peaks.Length) % peaks.Length], pos, 40f + R() * 25f, R() * 360f, tint, false, true);
+                }
+                return;
+            }
+            // (에셋이 없을 때만) 단순한 산 모양
             for (int i = 0; i < 18; i++)
             {
                 float ang = i * 20f + R() * 10f;
@@ -432,6 +521,36 @@ namespace Megaton
                     var top = Part(PrimitiveType.Sphere, pos + Vector3.up * (h * 0.3f - 8f + h * 0.7f), Vector3.one * 6f, Mats.Glow(new Color(1f, 0.35f, 0.05f), 3f));
                     top.shadowCastingMode = ShadowCastingMode.Off;
                 }
+            }
+        }
+
+        /// <summary>로우폴리 뭉게구름: 납작한 공 여러 개를 겹친 덩어리가 하늘을 천천히 흘러간다.</summary>
+        void BuildClouds(System.Func<float> R)
+        {
+            var white = Mats.Lit(new Color(1f, 1f, 1f), 0.05f);
+            var shade = Mats.Lit(new Color(0.86f, 0.9f, 0.97f), 0.05f);
+            for (int c = 0; c < 14; c++)
+            {
+                var root = new GameObject("Cloud").transform;
+                root.SetParent(world, false);
+                root.position = Quaternion.Euler(0, R() * 360f, 0) * new Vector3(0, 0, 70f + R() * 60f) + Vector3.up * (38f + R() * 18f);
+                root.rotation = Quaternion.Euler(0, R() * 360f, 0);
+                float s = 5f + R() * 5f;
+                int puffs = 4 + (int)(R() * 4f);
+                for (int i = 0; i < puffs; i++)
+                {
+                    var p = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                    Destroy(p.GetComponent<Collider>());
+                    p.transform.SetParent(root, false);
+                    float x = (i - puffs * 0.5f) * s * 0.55f;
+                    float big = 1f - Mathf.Abs(i - puffs * 0.5f) / puffs;   // 가운데가 높고 큼
+                    p.transform.localPosition = new Vector3(x, big * s * 0.35f, (R() - 0.5f) * s * 0.5f);
+                    p.transform.localScale = new Vector3(s * (0.9f + big), s * (0.5f + big * 0.5f), s * (0.8f + big * 0.6f));
+                    var mr = p.GetComponent<MeshRenderer>();
+                    mr.sharedMaterial = i % 3 == 0 ? shade : white;
+                    mr.shadowCastingMode = ShadowCastingMode.Off;
+                }
+                root.gameObject.AddComponent<Drift>().speed = 0.4f + R() * 0.5f;
             }
         }
 
@@ -524,26 +643,55 @@ namespace Megaton
             var profile = ScriptableObject.CreateInstance<VolumeProfile>();
             bloom = profile.Add<Bloom>(true);
             bloom.intensity.Override(d.bloom);
-            bloom.threshold.Override(0.95f);
-            bloom.scatter.Override(0.65f);
+            // 아주 밝은 것(기술·불빛)만 은은하게 번지도록
+            bloom.threshold.Override(1.05f);
+            bloom.scatter.Override(0.55f);
             var tone = profile.Add<Tonemapping>(true);
             tone.mode.Override(TonemappingMode.ACES);
             var ca = profile.Add<ColorAdjustments>(true);
             ca.postExposure.Override(0.25f);
-            ca.saturation.Override(10f);
+            ca.saturation.Override(0f);
             volume.sharedProfile = profile;
+        }
+
+        /// <summary>
+        /// 지그재그 균열 한 줄기. 마디마다 방향이 ±35° 꺾이고 끝으로 갈수록 가늘어지며,
+        /// 가끔 옆으로 가는 가지가 갈라진다 (depth = 남은 가지 단계).
+        /// </summary>
+        void Crack(Vector3 start, float heading, int segments, float width, Material mat, System.Func<float> R, int depth)
+        {
+            var p = start;
+            for (int s = 0; s < segments; s++)
+            {
+                heading += (R() - 0.5f) * 70f;
+                float len = 0.35f + R() * 0.7f;
+                var dir = Quaternion.Euler(0, heading, 0) * Vector3.forward;
+                var next = p + dir * len;
+                float w = Mathf.Lerp(width, width * 0.35f, s / (float)segments);
+                // 마디끼리 살짝 겹치게 길이를 늘려 틈 없이 이어지게
+                var seg = Part(PrimitiveType.Cube, (p + next) * 0.5f + Vector3.up * 0.004f, new Vector3(w, 0.008f, len + w), mat);
+                seg.transform.rotation = Quaternion.LookRotation(dir);
+                seg.shadowCastingMode = ShadowCastingMode.Off;
+                if (depth > 0 && s > 0 && R() < 0.22f)
+                    Crack(next, heading + (R() < 0.5f ? -1f : 1f) * (35f + R() * 30f), 2 + (int)(R() * 3f), w * 0.75f, mat, R, depth - 1);
+                p = next;
+            }
         }
 
         void RingOf(float radius, float width, Color c, float intensity)
         {
             int segs = Mathf.Clamp((int)(radius * 10f), 24, 160);
+            // intensity 0 → 빛나지 않는 돌 선 (조명을 받음)
+            var mat = intensity > 0f ? Mats.Glow(c, intensity) : Mats.Lit(c, 0.2f);
             for (int i = 0; i < segs; i++)
             {
                 float a0 = i * Mathf.PI * 2f / segs;
                 float len = 2f * Mathf.PI * radius / segs * 1.02f;
                 var pos = new Vector3(Mathf.Sin(a0), 0, Mathf.Cos(a0)) * radius + Vector3.up * 0.006f;
-                var seg = Part(PrimitiveType.Cube, pos, new Vector3(len, 0.012f, width), Mats.Glow(c, intensity));
-                seg.transform.rotation = Quaternion.Euler(0, a0 * Mathf.Rad2Deg + 90f, 0);
+                var seg = Part(PrimitiveType.Cube, pos, new Vector3(len, 0.012f, width), mat);
+                // 조각의 긴 변(X)이 원의 접선 방향을 향하게 → 조각들이 이어져 매끈한 고리가 됨
+                // (예전에는 +90°가 더해져 조각이 바깥쪽을 향해 점선처럼 보였음)
+                seg.transform.rotation = Quaternion.Euler(0, a0 * Mathf.Rad2Deg, 0);
                 seg.shadowCastingMode = ShadowCastingMode.Off;
             }
         }
@@ -573,6 +721,13 @@ namespace Megaton
                 e.rateOverTime = high ? baseRate : baseRate * 0.35f;
             }
         }
+    }
+
+    /// <summary>구름이 경기장 중심을 축으로 아주 천천히 돈다 (도/초).</summary>
+    public class Drift : MonoBehaviour
+    {
+        public float speed = 0.5f;
+        void Update() => transform.RotateAround(Vector3.zero, Vector3.up, speed * Time.deltaTime);
     }
 
     /// <summary>용암 웅덩이가 천천히 일렁이며 밝아졌다 어두워지고, 가끔 불티를 튀긴다.</summary>
